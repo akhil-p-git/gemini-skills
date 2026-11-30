@@ -1,0 +1,11 @@
+{
+  "name": "gemini-skills-agents",
+  "displayName": "Gemini Skills Subagents",
+  "version": "1.0.0",
+  "description": "Portable specialist subagents synced from akhil-p-git/gemini-skills (iOS/SwiftUI architect, QA tester, a11y/App Store auditor, software planner, code reviewer, TDD debugger, and TypeScript backend engineer).",
+  "suggestedPrompts": [
+    "Use software-planner to design a phased implementation plan before writing code",
+    "Use ios-swiftui-architect to build or review a SwiftUI screen with Swift 6 concurrency",
+    "Use code-reviewer to run a two-stage spec compliance and security review"
+  ]
+}

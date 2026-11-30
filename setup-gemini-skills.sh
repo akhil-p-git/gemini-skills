@@ -5,7 +5,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "Setting up gemini-skills from: $REPO_DIR"
 
-mkdir -p "$HOME/.agents/skills" "$HOME/.gemini/config/skills"
+mkdir -p "$HOME/.agents/skills" "$HOME/.gemini/config/skills" "$HOME/.gemini/config/plugins"
 
 # Symlink global AGENTS.md across Antigravity, Gemini CLI, and Claude Code
 ln -sfn "$REPO_DIR/AGENTS.md" "$HOME/.agents/AGENTS.md"
@@ -27,4 +27,18 @@ for skill_dir in "$REPO_DIR"/skills/*/; do
   count=$((count + 1))
 done
 
-echo "Linked AGENTS.md and $count global skills into ~/.agents and ~/.gemini/config."
+# Symlink native Antigravity subagents plugin bundle (no duplicate skills)
+agent_count=0
+if [ -d "$REPO_DIR/plugins/gemini-skills-agents" ]; then
+  rm -rf "$HOME/.gemini/config/plugins/gemini-skills-agents"
+  ln -sfn "$REPO_DIR/plugins/gemini-skills-agents" "$HOME/.gemini/config/plugins/gemini-skills-agents"
+  for agent_file in "$REPO_DIR"/plugins/gemini-skills-agents/agents/*.md; do
+    [ -f "$agent_file" ] || continue
+    agent_count=$((agent_count + 1))
+    if [ -d "$HOME/.claude/agents" ]; then
+      ln -sfn "$agent_file" "$HOME/.claude/agents/$(basename "$agent_file")"
+    fi
+  done
+fi
+
+echo "Linked AGENTS.md, $count global skills, and $agent_count specialist subagents into ~/.agents and ~/.gemini/config."

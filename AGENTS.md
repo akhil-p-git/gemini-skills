@@ -31,6 +31,12 @@ Always also honor any project-local `CLAUDE.md`, `AGENTS.md`, or `GEMINI.md` in 
 - **Security & Release Auditor (`@security`)**
   - *When to use:* Adding dependencies, network/MCP endpoints, auth, save-file parsing, or preparing a release.
   - *Behavior:* Check OWASP issues, command/path injection, hardcoded secrets, unsafe deserialization, dependency advisories, and build/export hygiene.
+- **iOS & SwiftUI Architect (`@ios`)**
+  - *When to use:* Native Apple-platform apps (Swift 6+, SwiftUI, `@Observable`, `NavigationStack`, SwiftData, StoreKit 2, iOS 26+ Liquid Glass, Swift Testing, App Store Review).
+  - *Behavior:* Default to MV with `@Observable @MainActor`, avoid deprecated APIs (`ObservableObject`, `NavigationView`, `foregroundColor`), enforce strict Swift 6 concurrency and VoiceOver/Dynamic Type compliance, and verify builds/tests with `swift test` / `xcodebuild`.
+- **Node & TypeScript Backend Engineer (`@backend`)**
+  - *When to use:* Node.js ESM services, strict TypeScript APIs, Zod boundary validation, SQLite/Postgres data layers, LLM grounding/verification pipelines, and Vitest suites.
+  - *Behavior:* Zero `any`, explicit strict `NodeNext` `tsconfig.json`, injectable dependencies for deterministic offline tests, structured error envelopes, and `tsc --noEmit` + `vitest run` verification.
 
 ### Game Development & Creative Production
 - **Godot 4 & Game Engine Specialist (`@godot` / `@gamedev`)**
@@ -131,6 +137,8 @@ npx skills update -g -y
 | :--- | :--- |
 | **Foundation, UI & Docs** | `anthropics/skills` (`frontend-design`, `webapp-testing`, `mcp-builder`, `doc-coauthoring`, `pdf`/`docx`/`xlsx`/`pptx`), `agentskills/agentskills`, `reaatech/agents-md-kit` |
 | **Frontend, React & Design** | `vercel-labs/agent-skills` (`vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`, `writing-guidelines`) |
+| **iOS, SwiftUI & Apple Platforms** | `twostraws/SwiftUI-Agent-Skill`, `AvdLee/SwiftUI-Agent-Skill`, `AvdLee/Swift-Concurrency-Agent-Skill`, `AvdLee/Swift-Testing-Agent-Skill`, `dpearson2699/swift-ios-skills` (`swiftdata`, `storekit`, `swiftui-liquid-glass`, `app-store-review`, etc.) |
+| **Node.js, TypeScript & Vitest** | `Paldom/node-skills` (`node-typescript`, `node-testing`, `node-lint`, `node-ci`), `PaulRBerg/agent-skills` (`vitest`, `code-polish`, `fresh-eyes-sweep`) |
 | **Database & Backend** | `supabase/agent-skills` (`supabase-postgres-best-practices`) |
 | **Security, Auditing & QA** | `trailofbits/skills` (`audit-context-building`, `differential-review`, `sharp-edges`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `mutation-testing`, `modern-python`, `second-opinion`) |
 | **Dev, TDD, Debugging & Review** | `obra/superpowers`, `addyosmani/agent-skills`, `mattpocock/skills`, `VoltAgent/awesome-agent-skills`, `ComposioHQ/awesome-claude-skills` |
@@ -145,4 +153,5 @@ npx skills update -g -y
 
 - **Edit this file (`~/.agents/AGENTS.md`)** to update global personas/rules across every project (symlinked into `~/.gemini/config/AGENTS.md`, `~/.gemini/GEMINI.md`, and `~/.claude/rules/universal-agents.md`).
 - **Global skills live in `~/.agents/skills/`** and load progressively on demand across all projects.
+- **Native Antigravity subagents** (`ios-swiftui-architect`, `ios-qa-tester`, `ios-a11y-appstore-auditor`, `software-planner`, `code-reviewer`, `tdd-debugger`, `typescript-backend-engineer`) are synced via `plugins/gemini-skills-agents/` into `~/.gemini/config/plugins/gemini-skills-agents`.
 - **Keep this file under 24 KB** so always-on rules never truncate; put deep reference material in `~/.agents/skills/<name>/SKILL.md`.
