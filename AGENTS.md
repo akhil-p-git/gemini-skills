@@ -129,7 +129,10 @@ npx skills update -g -y
 
 | Domain | Top Repositories |
 | :--- | :--- |
-| **Foundation & Docs** | `anthropics/skills`, `agentskills/agentskills`, `reaatech/agents-md-kit` |
+| **Foundation, UI & Docs** | `anthropics/skills` (`frontend-design`, `webapp-testing`, `mcp-builder`, `doc-coauthoring`, `pdf`/`docx`/`xlsx`/`pptx`), `agentskills/agentskills`, `reaatech/agents-md-kit` |
+| **Frontend, React & Design** | `vercel-labs/agent-skills` (`vercel-react-best-practices`, `vercel-composition-patterns`, `web-design-guidelines`, `writing-guidelines`) |
+| **Database & Backend** | `supabase/agent-skills` (`supabase-postgres-best-practices`) |
+| **Security, Auditing & QA** | `trailofbits/skills` (`audit-context-building`, `differential-review`, `sharp-edges`, `supply-chain-risk-auditor`, `agentic-actions-auditor`, `property-based-testing`, `mutation-testing`, `modern-python`, `second-opinion`) |
 | **Dev, TDD, Debugging & Review** | `obra/superpowers`, `addyosmani/agent-skills`, `mattpocock/skills`, `VoltAgent/awesome-agent-skills`, `ComposioHQ/awesome-claude-skills` |
 | **Multi-Agent Personas** | `VoltAgent/awesome-claude-code-subagents`, `msitarzewski/agency-agents`, `alirezarezvani/claude-skills` |
 | **Game Dev & Godot** | `gamedev-skills/awesome-gamedev-agent-skills` |
